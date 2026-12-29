@@ -9,6 +9,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.world.item.Item;
 
+// inspired by fabric creating your first item
 public class ModItems {
     public static final Item KNIGHT_WEAPON = register(
             ModItemIds.KNIGHT_WEAPON,

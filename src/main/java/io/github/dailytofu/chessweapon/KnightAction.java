@@ -6,8 +6,14 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.LightningBolt;
 
 
+
+//inspired by fabric's custom item interactions 
 
 public class KnightAction extends Item {
 
@@ -16,21 +22,29 @@ public class KnightAction extends Item {
     }
     
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
+    public InteractionResult use(Level level, Player user, InteractionHand hand) {
+        if (level.isClientSide()) {
+            return InteractionResult.PASS;
+        }
+        // use the aimed square method to pick the block instead
+        BlockPos targetBlock = KnightSquareLocator.findAimedSquare(user);
+        // make it centered, blockpos only holds integers 
+        Vec3 centeredBlock = Vec3.atBottomCenterOf(targetBlock);
 
-            // use the methods made earlier and hit the square
-            KnightStrike.strikefoundsquare(serverPlayer);
-            
-            // added a 2 sec cooldown so it's not super op
-            serverPlayer.getCooldowns().addCooldown(player.getItemInHand(hand), 40);
+        LightningBolt lightningBolt = new LightningBolt(EntityTypes.LIGHTNING_BOLT, level);
+        // put it on the centered block
+        lightningBolt.setPos(centeredBlock);
+        level.addFreshEntity(lightningBolt); 
+        // added a 2 sec cooldown so it's not super op
+        user.getCooldowns().addCooldown(user.getItemInHand(hand),40);
+        return InteractionResult.SUCCESS;
+
             
             
         }
     
-        return InteractionResult.SUCCESS;
-    }
+       
+}
     
     
 
-}
