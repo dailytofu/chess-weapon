@@ -19,11 +19,12 @@ public class KnightAction extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
 
-            // use the method made earlier
+            // use the methods made earlier and hit the square
             KnightStrike.strikefoundsquare(serverPlayer);
             
             // added a 2 sec cooldown so it's not super op
             serverPlayer.getCooldowns().addCooldown(player.getItemInHand(hand), 40);
+            
             
         }
     

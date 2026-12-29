@@ -1,9 +1,18 @@
 
 {
-
     "parent": "minecraft:item/handheld",
     "textures": {
         "layer0": "chess-weapon:item/knight_weapon"
+    },
+    "display":{
+        "thirdperson_righthand":{
+            "rotation": [0,0,15],
+            "translation": [-3,5,0]
+        },
 
+        "thirdperson_lefthand":{
+            "rotation": [0,0,15],
+            "translation": [-3,5,0]
+        }
     }
 }
