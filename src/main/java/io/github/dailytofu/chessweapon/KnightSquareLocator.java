@@ -5,7 +5,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 
-// I am trying to make a method that returns a list of blocks a knight can move to if player is a knight
+// make a method that returns a list of blocks a knight can move to if player is a knight
 // and will pick the closest square the player is aiming towards
 
 public class KnightSquareLocator {
@@ -14,17 +14,17 @@ public class KnightSquareLocator {
         // make list of squares to return
         List<BlockPos> squares = new ArrayList<>();
         // current location
-        BlockPos startposition = user.blockPosition();
+        BlockPos playerposition = user.blockPosition();
         // find the where the knight can move to based on current position
         // note the first knightmove is north northeast direction
-        BlockPos knightmove1 = startposition.offset( 1, 0,-2);
-        BlockPos knightmove2 = startposition.offset( 2, 0,-1);
-        BlockPos knightmove3 = startposition.offset( 2, 0, 1);
-        BlockPos knightmove4 = startposition.offset( 1, 0, 2);
-        BlockPos knightmove5 = startposition.offset(-1, 0, 2);
-        BlockPos knightmove6 = startposition.offset(-2, 0, 1);
-        BlockPos knightmove7 = startposition.offset(-2, 0,-1);
-        BlockPos knightmove8 = startposition.offset(-1, 0,-2);
+        BlockPos knightmove1 = playerposition.offset( 1, 0,-2);
+        BlockPos knightmove2 = playerposition.offset( 2, 0,-1);
+        BlockPos knightmove3 = playerposition.offset( 2, 0, 1);
+        BlockPos knightmove4 = playerposition.offset( 1, 0, 2);
+        BlockPos knightmove5 = playerposition.offset(-1, 0, 2);
+        BlockPos knightmove6 = playerposition.offset(-2, 0, 1);
+        BlockPos knightmove7 = playerposition.offset(-2, 0,-1);
+        BlockPos knightmove8 = playerposition.offset(-1, 0,-2);
         
         // add them in order to the arraylist
         squares.add(knightmove1);
