@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "_#_",
+    "#L#",
+    "_#_"
+  ],
+  "key": {
+    "_": "minecraft:black_carpet",
+    "#": "minecraft:white_carpet",
+    "L": "minecraft:leather_horse_armor"
+  },
+  "result": {
+    "id": "chess-weapon:knight_weapon"
+  }
+}
